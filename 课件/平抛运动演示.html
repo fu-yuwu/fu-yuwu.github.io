@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平抛运动 · 交互演示 | FYW物理小站</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{--ink:#111a2e;--ink-2:#4b5670;--ink-3:#8a93a8;--line:rgba(17,26,46,.1);--brand:#4f6ef7;--brand2:#12b3bf;}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans SC',system-ui,-apple-system,'Microsoft YaHei',sans-serif;color:var(--ink);background:#f4f7fc;}
+.page{max-width:1080px;margin:0 auto;padding:28px 24px 48px;}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+.head h1{margin:0;font-size:26px;letter-spacing:-.3px;}
+.head p{margin:6px 0 0;font-size:13.5px;color:var(--ink-3);}
+.back{font-size:13px;color:var(--brand);text-decoration:none;border:1px solid rgba(79,110,247,.3);padding:8px 14px;border-radius:10px;background:#fff;}
+.stage{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start;}
+.canvas-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 18px 44px -30px rgba(20,34,70,.4);}
+canvas{width:100%;height:auto;display:block;border-radius:10px;}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 44px -30px rgba(20,34,70,.4);}
+.panel h3{margin:0 0 14px;font-size:14px;letter-spacing:.4px;color:var(--ink-2);font-weight:500;}
+.row{margin-bottom:16px;}
+.row .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;}
+.row .lab span{color:var(--ink-2);}
+.row .lab b{font-variant-numeric:tabular-nums;color:var(--brand);}
+input[type=range]{width:100%;accent-color:var(--brand);}
+.btns{display:flex;gap:8px;margin-bottom:16px;}
+button{font-family:inherit;font-size:13px;border:none;border-radius:10px;padding:9px 14px;cursor:pointer;transition:.18s;}
+.play{background:var(--ink);color:#fff;flex:1;}
+.play:hover{background:#1d2a4a;}
+.reset{background:rgba(17,26,46,.06);color:var(--ink-2);}
+.reset:hover{background:rgba(79,110,247,.12);color:var(--brand);}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-bottom:9px;cursor:pointer;}
+.chk input{width:15px;height:15px;accent-color:var(--brand);}
+.data{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;}
+.data dl{margin:0;display:grid;grid-template-columns:auto auto;gap:8px 12px;font-size:12.5px;}
+.data dt{color:var(--ink-3);}
+.data dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);}
+.tip{margin-top:18px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--brand2);border-radius:12px;padding:14px 18px;font-size:13px;line-height:1.85;color:var(--ink-2);}
+.tip b{color:var(--ink);}
+@media(max-width:900px){.stage{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div>
+      <h1>平抛运动 · 交互演示</h1>
+      <p>水平抛出后的运动轨迹、速度矢量与落地时间（g 取 9.8 m/s²）</p>
+    </div>
+    <a class="back" href="../index.html">← 返回 FYW物理小站</a>
+  </div>
+
+  <div class="stage">
+    <div class="canvas-box"><canvas id="cv" width="900" height="560"></canvas></div>
+
+    <div class="panel">
+      <h3>实验参数</h3>
+      <div class="row">
+        <div class="lab"><span>初速度 v₀</span><b id="v0v">8.0 m/s</b></div>
+        <input id="v0" type="range" min="1" max="20" step="0.5" value="8">
+      </div>
+      <div class="row">
+        <div class="lab"><span>抛出高度 h</span><b id="hv">20.0 m</b></div>
+        <input id="h" type="range" min="1" max="45" step="0.5" value="20">
+      </div>
+      <div class="btns">
+        <button class="play" id="play">▶ 释放小球</button>
+        <button class="reset" id="reset">重置</button>
+      </div>
+      <label class="chk"><input id="showVec" type="checkbox" checked>显示速度矢量</label>
+      <label class="chk"><input id="showFall" type="checkbox" checked>同步自由落体小球</label>
+      <label class="chk"><input id="showTrace" type="checkbox" checked>显示完整理论轨迹</label>
+
+      <div class="data">
+        <dl>
+          <dt>飞行时间 t</dt><dd id="d-t">0.00 s</dd>
+          <dt>水平位移 x</dt><dd id="d-x">0.0 m</dd>
+          <dt>下落高度 y</dt><dd id="d-y">0.0 m</dd>
+          <dt>水平速度 vx</dt><dd id="d-vx">8.0 m/s</dd>
+          <dt>竖直速度 vy</dt><dd id="d-vy">0.0 m/s</dd>
+          <dt>合速度 v</dt><dd id="d-v">8.0 m/s</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <b>课堂提问：</b>把「同步自由落体小球」打开，它会和抛体同时落地——说明竖直方向的分运动与水平初速度无关。
+    改变 v₀ 只改变水平射程，落地时间由 h 唯一决定（t = √(2h/g)）。改变 h 时，地平线附近的落点位置也会随之变化。
+  </div>
+</div>
+
+<script>
+(function(){
+  var G = 9.8;
+  var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height;
+  var M = {l:70, r:34, t:34, b:52};
+
+  var v0 = 8, hh = 20;
+  var t = 0, playing = false, tMax = 0, scale = 1, lastFrame = 0;
+
+  function groundY(){ return H - M.b; }
+  function originX(){ return M.l; }
+
+  function layout(){
+    // 视角范围：x 取落地点，y 取 h 的 1.06 倍
+    var tFall = Math.sqrt(2 * hh / G);
+    var range = v0 * tFall;
+    tMax = tFall;
+    var plotW = W - M.l - M.r, plotH = H - M.t - M.b;
+    scale = Math.min(plotW / Math.max(range, 1), plotH / Math.max(hh, 1));
+  }
+
+  function X(x){ return originX() + x * scale; }
+  function Y(y){ return groundY() - y * scale; }
+
+  function grid(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = "#fbfcff"; ctx.fillRect(0,0,W,H);
+
+    // 参考网格
+    var stepX = niceStep((W - M.l - M.r) / scale / 8);
+    var stepY = niceStep((H - M.t - M.b) / scale / 7);
+    ctx.strokeStyle = "rgba(17,26,46,.06)"; ctx.lineWidth = 1;
+    for(var gx = 0; X(gx) <= W - M.r + 1; gx += stepX){
+      ctx.beginPath(); ctx.moveTo(X(gx), M.t); ctx.lineTo(X(gx), groundY()); ctx.stroke();
+    }
+    for(var gy = 0; Y(gy) >= M.t; gy += stepY){
+      ctx.beginPath(); ctx.moveTo(originX(), Y(gy)); ctx.lineTo(W - M.r, Y(gy)); ctx.stroke();
+    }
+
+    // 坐标轴
+    ctx.strokeStyle = "rgba(17,26,46,.55)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(M.l, M.t); ctx.lineTo(M.l, groundY()); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(M.l, groundY()); ctx.lineTo(W - M.r, groundY()); ctx.stroke();
+    // 地面
+    ctx.strokeStyle = "#12b3bf"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(originX(), groundY()); ctx.lineTo(W - M.r, groundY()); ctx.stroke();
+
+    ctx.fillStyle = "rgba(17,26,46,.45)"; ctx.font = "12px 'Noto Sans SC', sans-serif";
+    ctx.fillText("高度 y / m", M.l - 54, M.t + 6);
+    ctx.textAlign = "right"; ctx.fillText("水平位移 x / m", W - M.r, groundY() + 22); ctx.textAlign = "left";
+
+    // 刻度
+    ctx.fillStyle = "rgba(17,26,46,.5)"; ctx.font = "11.5px 'Noto Sans SC', sans-serif";
+    for(var tx = 0; X(tx) <= W - M.r - 6; tx += stepX){
+      ctx.textAlign = "center";
+      ctx.fillText(fmt(tx), X(tx), groundY() + 17);
+    }
+    ctx.textAlign = "right";
+    for(var ty = 0; Y(ty) >= M.t + 10; ty += stepY){
+      ctx.fillText(fmt(ty), M.l - 10, Y(ty) + 4);
+    }
+    ctx.textAlign = "left";
+  }
+
+  function niceStep(raw){
+    if(raw <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var n = raw / p;
+    var m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    return m * p;
+  }
+  function fmt(v){ return (v % 1 === 0) ? String(v) : v.toFixed(1); }
+
+  function drawTrajectory(){
+    var tf = Math.sqrt(2 * hh / G);
+    ctx.strokeStyle = "rgba(79,110,247,.35)"; ctx.lineWidth = 1.6; ctx.setLineDash([6,5]);
+    ctx.beginPath();
+    for(var i = 0; i <= 120; i++){
+      var tt = tf * i / 120;
+      var x = v0 * tt, y = 0.5 * G * tt * tt;
+      if(i === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  function ball(px, py, color, r){
+    ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+    ctx.beginPath(); ctx.arc(px - r * .32, py - r * .32, r * .35, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fill();
+  }
+
+  function arrow(x1, y1, x2, y2, color){
+    var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if(len < 1) return;
+    ctx.strokeStyle = color; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    var ang = Math.atan2(dy, dx), s = 7;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - s * Math.cos(ang - .45), y2 - s * Math.sin(ang - .45));
+    ctx.lineTo(x2 - s * Math.cos(ang + .45), y2 - s * Math.sin(ang + .45));
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+
+  function render(){
+    grid();
+    var tf = Math.sqrt(2 * hh / G);
+    var tt = Math.min(t, tf + .0001);
+    var x = v0 * tt, y = 0.5 * G * tt * tt;
+
+    if(document.getElementById("showTrace").checked) drawTrajectory();
+
+    // 轨迹残影
+    ctx.strokeStyle = "rgba(79,110,247,.9)"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for(var i = 0; i <= 160; i++){
+      var s = tt * i / 160, sx = v0 * s, sy = 0.5 * G * s * s;
+      if(i === 0) ctx.moveTo(X(0), Y(0)); else ctx.lineTo(X(sx), Y(sy));
+    }
+    ctx.stroke();
+
+    // 自由落体对比球
+    if(document.getElementById("showFall").checked){
+      var fy = 0.5 * G * tt * tt;
+      ctx.setLineDash([4,4]); ctx.strokeStyle = "rgba(240,152,52,.75)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(fy)); ctx.stroke();
+      ctx.setLineDash([]);
+      ball(X(0), Y(fy), "#f09834", 7);
+      ctx.fillStyle = "rgba(240,152,52,.9)"; ctx.font = "11.5px 'Noto Sans SC'";
+      ctx.fillText("自由落体", X(0) + 10, Y(fy) - 10);
+    }
+
+    // 速度矢量
+    var ballX = X(x), ballY = Y(y);
+    if(document.getElementById("showVec").checked){
+      var vx = v0, vy = G * tt, v = Math.hypot(vx, vy);
+      var k = 26 / Math.max(v0, 1);
+      arrow(ballX, ballY, ballX + vx * k, ballY, "#12b3bf");
+      arrow(ballX, ballY, ballX, ballY + vy * k, "#ec485f");
+      arrow(ballX, ballY, ballX + vx * k, ballY + vy * k, "#4f6ef7");
+      ctx.font = "11.5px 'Noto Sans SC'";
+      ctx.fillStyle = "#12b3bf"; ctx.fillText("vx", ballX + vx * k + 6, ballY + 4);
+      ctx.fillStyle = "#ec485f"; ctx.fillText("vy", ballX + 6, ballY + vy * k + 12);
+      ctx.fillStyle = "#4f6ef7"; ctx.fillText("v", ballX + vx * k + 8, ballY + vy * k + 12);
+    }
+
+    ball(ballX, ballY, "#4f6ef7", 8);
+
+    ctx.fillStyle = "rgba(17,26,46,.65)"; ctx.font = "12.5px 'Noto Sans SC'";
+    ctx.fillText("抛出点", X(0) - 18, Y(0) - 12);
+
+    // 数据
+    var vy2 = G * tt, v2 = Math.hypot(v0, vy2);
+    document.getElementById("d-t").textContent  = tt.toFixed(2) + " s";
+    document.getElementById("d-x").textContent  = x.toFixed(1) + " m";
+    document.getElementById("d-y").textContent  = y.toFixed(1) + " m";
+    document.getElementById("d-vx").textContent = v0.toFixed(1) + " m/s";
+    document.getElementById("d-vy").textContent = vy2.toFixed(1) + " m/s";
+    document.getElementById("d-v").textContent  = v2.toFixed(1) + " m/s";
+  }
+
+  function loop(ts){
+    if(!playing) return;
+    if(!lastFrame) lastFrame = ts;
+    var dt = Math.min((ts - lastFrame) / 1000, 0.05);
+    lastFrame = ts;
+    t += dt * 1.0;
+    if(t >= tMax){ t = tMax; playing = false; lastFrame = 0; setPlayLabel(); }
+    render();
+    if(playing) requestAnimationFrame(loop);
+  }
+
+  function setPlayLabel(){
+    document.getElementById("play").textContent = playing ? "❚❚ 暂停" : "▶ 释放小球";
+  }
+
+  function resetSim(){
+    playing = false; lastFrame = 0; t = 0;
+    layout(); render(); setPlayLabel();
+  }
+
+  document.getElementById("play").addEventListener("click", function(){
+    if(playing){ playing = false; lastFrame = 0; setPlayLabel(); return; }
+    if(t >= tMax) t = 0;
+    layout();
+    playing = true; lastFrame = 0; setPlayLabel();
+    requestAnimationFrame(loop);
+  });
+
+  document.getElementById("reset").addEventListener("click", resetSim);
+
+  document.getElementById("v0").addEventListener("input", function(e){
+    v0 = parseFloat(e.target.value);
+    document.getElementById("v0v").textContent = v0.toFixed(1) + " m/s";
+    resetSim();
+  });
+  document.getElementById("h").addEventListener("input", function(e){
+    hh = parseFloat(e.target.value);
+    document.getElementById("hv").textContent = hh.toFixed(1) + " m";
+    resetSim();
+  });
+  ["showVec","showFall","showTrace"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", render);
+  });
+
+  resetSim();
+})();
+</script>
+</body>
+</html>
