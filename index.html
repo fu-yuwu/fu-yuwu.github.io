@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FYW物理小站 · 高中物理教学资源库</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --ink:#111a2e;
+  --ink-2:#4b5670;
+  --ink-3:#8a93a8;
+  --brand:#4f6ef7;
+  --brand-2:#12b3bf;
+  --line:rgba(17,26,46,.09);
+  --glass:rgba(255,255,255,.74);
+  --shadow:0 18px 50px -22px rgba(20,34,70,.35);
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Noto Sans SC',system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;
+  color:var(--ink);
+  background:#f2f5fb;
+  -webkit-font-smoothing:antialiased;
+}
+/* 背景光斑 */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+.bg span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;}
+.bg .b1{width:520px;height:520px;left:-160px;top:-200px;background:radial-gradient(circle,#c9d7ff,transparent 68%);}
+.bg .b2{width:460px;height:460px;right:-140px;top:60px;background:radial-gradient(circle,#bff0f0,transparent 70%);}
+.bg .b3{width:620px;height:620px;left:35%;bottom:-320px;background:radial-gradient(circle,#ffe2cf,transparent 70%);opacity:.4;}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.6);}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:66px;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;background:linear-gradient(135deg,#5b7bff,#12b3bf);box-shadow:0 8px 18px -8px rgba(79,110,247,.8);}
+.brand h1{font-size:17px;margin:0;letter-spacing:.4px;font-weight:700;}
+.brand small{display:block;font-size:11px;color:var(--ink-3);font-weight:400;letter-spacing:.6px;margin-top:1px;}
+.nav{margin-left:auto;display:flex;gap:6px;}
+.nav a{padding:8px 14px;border-radius:11px;text-decoration:none;color:var(--ink-2);font-size:14px;transition:.2s;}
+.nav a:hover{background:rgba(79,110,247,.08);color:var(--brand);}
+.nav a.on{background:var(--ink);color:#fff;}
+
+/* 头部 */
+.hero{padding:64px 0 30px;text-align:center;}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--brand);background:rgba(79,110,247,.1);padding:6px 14px;border-radius:999px;letter-spacing:.6px;}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--brand);display:inline-block;}
+.hero h2{margin:20px 0 12px;font-size:clamp(30px,4.4vw,50px);line-height:1.16;letter-spacing:-.5px;}
+.hero h2 em{font-style:normal;background:linear-gradient(100deg,#4f6ef7,#12b3bf);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{color:var(--ink-2);max-width:520px;margin:0 auto;font-size:15px;line-height:1.8;}
+.search{margin:30px auto 0;max-width:560px;position:relative;}
+.search svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);opacity:.45;}
+.search input{width:100%;border:1px solid rgba(255,255,255,.9);background:var(--glass);backdrop-filter:blur(14px);border-radius:16px;padding:16px 18px 16px 50px;font-size:15px;font-family:inherit;color:var(--ink);box-shadow:var(--shadow);outline:none;transition:.2s;}
+.search input:focus{border-color:rgba(79,110,247,.4);box-shadow:0 18px 46px -20px rgba(79,110,247,.55);}
+.search input::placeholder{color:#a9b1c4;}
+
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+.stat{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85);border-radius:14px;padding:10px 20px;text-align:left;}
+.stat b{display:block;font-size:21px;letter-spacing:-.5px;}
+.stat span{font-size:12px;color:var(--ink-3);}
+
+/* 筛选 */
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:38px 0 22px;}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--ink-2);padding:8px 16px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.18s;}
+.chip:hover{border-color:rgba(79,110,247,.35);color:var(--brand);}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.filters .spacer{margin-left:auto;}
+select.sel{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--ink-2);font-family:inherit;outline:none;cursor:pointer;}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:18px;padding-bottom:20px;}
+.card{position:relative;background:var(--glass);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:var(--radius);padding:20px;box-shadow:0 14px 40px -30px rgba(20,34,70,.5);transition:transform .22s,box-shadow .22s,border-color .22s;display:flex;flex-direction:column;}
+.card:hover{transform:translateY(-3px);box-shadow:0 26px 54px -28px rgba(20,34,70,.45);border-color:rgba(79,110,247,.28);}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.badge{font-size:12px;padding:4px 11px;border-radius:8px;font-weight:500;letter-spacing:.5px;}
+.b-课件{background:rgba(79,110,247,.12);color:#3c55d6;}
+.b-习题{background:rgba(18,179,191,.13);color:#0b8e98;}
+.b-试卷{background:rgba(240,152,52,.14);color:#b06a12;}
+.b-实验{background:rgba(139,92,246,.13);color:#6f3fd4;}
+.b-微课{background:rgba(236,72,95,.12);color:#c33a52;}
+.b-其他{background:rgba(120,132,155,.14);color:#5b657c;}
+.card-top .date{margin-left:auto;font-size:12px;color:var(--ink-3);}
+.card-title{margin:0 0 6px;font-size:17.5px;line-height:1.45;font-weight:700;letter-spacing:-.2px;}
+.card-title a{color:inherit;text-decoration:none;}
+.card-title a:hover{color:var(--brand);}
+.chapter{font-size:12.5px;color:var(--brand-2);margin:0 0 10px;letter-spacing:.2px;}
+.desc{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-2);flex:1;}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;}
+.tag{font-size:11.5px;color:var(--ink-3);background:rgba(17,26,46,.045);padding:3px 9px;border-radius:6px;}
+.card-actions{display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+.btn{border:none;font-family:inherit;font-size:13px;cursor:pointer;border-radius:10px;padding:8px 15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.18s;line-height:1;}
+.btn.primary{background:var(--ink);color:#fff;}
+.btn.primary:hover{background:#1d2a4a;}
+.btn.ghost{background:rgba(17,26,46,.05);color:var(--ink-2);}
+.btn.ghost:hover{background:rgba(79,110,247,.12);color:var(--brand);}
+.btn.danger{background:rgba(236,72,95,.1);color:#c33a52;}
+.btn.danger:hover{background:rgba(236,72,95,.18);}
+.btn.sm{padding:6px 12px;font-size:12.5px;}
+.spacer{flex:1;}
+
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--ink-3);font-size:14px;}
+.empty b{display:block;font-size:16px;color:var(--ink-2);margin-bottom:8px;}
+
+/* 视图切换 */
+.view{display:none;}
+.view.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 管理页 */
+.panel{background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+.panel h3{margin:0 0 4px;font-size:19px;letter-spacing:-.2px;}
+.panel .hint{margin:0 0 20px;font-size:13px;color:var(--ink-3);line-height:1.7;}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:12.5px;color:var(--ink-2);letter-spacing:.3px;}
+.field input,.field select,.field textarea{font-family:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;transition:.18s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(79,110,247,.45);box-shadow:0 0 0 3px rgba(79,110,247,.1);}
+.field textarea{resize:vertical;min-height:74px;line-height:1.7;}
+.form-foot{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap;}
+.form-foot .note{font-size:12.5px;color:var(--ink-3);}
+.layout-admin{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start;}
+.io-box{border:1px dashed rgba(79,110,247,.35);border-radius:14px;padding:16px;background:rgba(79,110,247,.04);}
+.io-box h4{margin:0 0 6px;font-size:14.5px;}
+.io-box p{margin:0 0 12px;font-size:12.5px;color:var(--ink-2);line-height:1.7;}
+.io-box .row{display:flex;flex-wrap:wrap;gap:8px;}
+.list-mini{max-height:330px;overflow:auto;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}
+.mini-row{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid rgba(17,26,46,.05);font-size:13px;}
+.mini-row span.t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* 说明页 */
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.step{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step .n{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:linear-gradient(135deg,#5b7bff,#12b3bf);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:700;}
+.step h4{margin:0 0 5px;font-size:14.5px;}
+.step p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.75;}
+pre.code{background:#0f1729;color:#d7e2f7;border-radius:14px;padding:16px 18px;font-size:12.5px;line-height:1.85;overflow:auto;font-family:ui-monospace,Consolas,'Cascadia Code',monospace;}
+pre.code .c{color:#7d8aa8;}
+footer{padding:50px 0 40px;text-align:center;color:var(--ink-3);font-size:12.5px;letter-spacing:.3px;}
+
+/* 提示条 */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 30px -12px rgba(0,0,0,.4);}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+@media(max-width:860px){
+  .layout-admin,.help-grid{grid-template-columns:1fr;}
+  .form{grid-template-columns:1fr;}
+  .nav a{padding:7px 11px;font-size:13px;}
+  .brand small{display:none;}
+  .hero{padding:44px 0 22px;}
+  .filters .spacer{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="bg"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <div class="logo">F</div>
+      <div><h1>FYW物理小站</h1><small>PHYSICS RESOURCE HUB</small></div>
+    </a>
+    <nav class="nav">
+      <a href="#home" data-view="home" class="on">资源库</a>
+      <a href="#admin" data-view="admin">管理</a>
+      <a href="#help" data-view="help">使用说明</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===== 视图：资源库 ===== -->
+<section id="view-home" class="view on">
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker"><i></i>高中物理 · 课件与习题统一管理</div>
+      <h2>把课件和习题，<em>收进一个站点</em></h2>
+      <p>网页版课件直接在线演示，习题按章节归档；新增资源只需丢进文件夹，在管理页登记一条即可。</p>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="搜索标题、章节、标签，如：平抛、动量、必修二">
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="filters" id="typeFilters"></div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===== 视图：管理 ===== -->
+<section id="view-admin" class="view">
+  <div class="wrap">
+    <div class="hero" style="padding:48px 0 8px">
+      <div class="kicker"><i></i>资源登记 · 本地草稿自动保存</div>
+      <h2 style="font-size:32px;margin:18px 0 8px">管理面板</h2>
+      <p>登记新课件、修改章节标签、导出清单文件。所有改动先存在本机浏览器草稿里，导出 <b>resources.js</b> 后才真正写进站点。</p>
+    </div>
+
+    <div class="layout-admin">
+      <div class="panel">
+        <h3 id="formTitle">新增资源</h3>
+        <p class="hint">链接填相对路径（如 <b>课件/平抛运动演示.html</b>）或完整网址（如飞书文档、B站视频）。</p>
+        <form class="form" id="resForm" autocomplete="off">
+          <div class="field full">
+            <label>资源标题 *</label>
+            <input id="f-title" placeholder="例：平抛运动交互演示">
+          </div>
+          <div class="field">
+            <label>类型</label>
+            <select id="f-type">
+              <option>课件</option><option>习题</option><option>试卷</option><option>实验</option><option>微课</option><option>其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>章节 / 归属</label>
+            <input id="f-chapter" placeholder="例：必修二 · 第五章 抛体运动" list="chapterList">
+            <datalist id="chapterList"></datalist>
+          </div>
+          <div class="field full">
+            <label>链接 *</label>
+            <input id="f-url" placeholder="课件/平抛运动演示.html">
+          </div>
+          <div class="field">
+            <label>标签（逗号分隔）</label>
+            <input id="f-tags" placeholder="平抛, 运动合成, 交互演示">
+          </div>
+          <div class="field">
+            <label>日期</label>
+            <input id="f-date" type="date">
+          </div>
+          <div class="field full">
+            <label>简介</label>
+            <textarea id="f-desc" placeholder="一两句话说明内容与用法，会显示在卡片上。"></textarea>
+          </div>
+          <div class="field full" style="flex-direction:row;align-items:center;gap:8px">
+            <input id="f-pin" type="checkbox" style="width:16px;height:16px">
+            <label for="f-pin" style="cursor:pointer">置顶（排在最前）</label>
+          </div>
+        </form>
+        <div class="form-foot">
+          <button class="btn primary" id="btnSave">保存这条资源</button>
+          <button class="btn ghost" id="btnCancel" style="display:none">取消编辑</button>
+          <span class="note" id="formNote"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>清单与备份</h3>
+        <p class="hint">站点数据来自根目录的 <b>resources.js</b>。改完导出、覆盖同名文件，刷新页面即生效。改动会先暂存在浏览器里；若刷新后消失，说明这个浏览器禁用了本地存储，只能靠导出保存。</p>
+        <div class="io-box">
+          <h4>导出清单</h4>
+          <p>下载新的 resources.js，覆盖根目录同名文件。</p>
+          <div class="row">
+            <button class="btn primary" id="btnExport">下载 resources.js</button>
+            <button class="btn ghost" id="btnCopy">复制代码</button>
+          </div>
+        </div>
+        <div class="io-box" style="margin-top:14px">
+          <h4>导入 / 还原</h4>
+          <p>选择之前导出的 .js 或 .json 文件，会覆盖当前草稿。</p>
+          <div class="row">
+            <label class="btn ghost" style="cursor:pointer">选择文件<input id="fileIn" type="file" accept=".js,.json,.txt" hidden></label>
+            <button class="btn danger" id="btnReset">恢复内置清单</button>
+          </div>
+        </div>
+        <div class="io-box" style="margin-top:14px">
+          <h4>批量登记</h4>
+          <p>每行一个路径，按文件夹自动判断类型；标题取文件名。已登记过的路径会跳过。</p>
+          <textarea id="batchIn" placeholder="课件/必修二-5.3-平抛运动.html&#10;习题/必修一-2.4-匀变速练习.pdf" style="width:100%;min-height:76px;font-family:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;outline:none;resize:vertical;line-height:1.7"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" id="btnBatch">批量生成条目</button>
+          </div>
+        </div>
+        <div class="list-mini" id="miniList"></div>
+      </div>
+    </div>
+    <div style="height:30px"></div>
+  </div>
+</section>
+
+<!-- ===== 视图：使用说明 ===== -->
+<section id="view-help" class="view">
+  <div class="wrap">
+    <div class="hero" style="padding:48px 0 8px">
+      <div class="kicker"><i></i>零服务器 · 双击即用</div>
+      <h2 style="font-size:32px;margin:18px 0 8px">怎么上传和维护</h2>
+      <p>整个站点就是几个文件夹，没有任何服务端和数据库，拷到 U 盘、换台电脑照样能打开。</p>
+    </div>
+
+    <div class="help-grid">
+      <div class="panel">
+        <h3>三步上新</h3>
+        <div class="step"><div class="n">1</div><div><h4>把文件放进文件夹</h4><p>网页课件放 <b>课件/</b>，习题、试卷 PDF 放 <b>习题/</b>。文件名用中文全称，便于检索。</p></div></div>
+        <div class="step"><div class="n">2</div><div><h4>在「管理」页登记一条</h4><p>填标题、类型、章节、链接和简介，点保存。首页卡片立刻出现，可以点「打开」直接演示。</p></div></div>
+        <div class="step"><div class="n">3</div><div><h4>导出 resources.js 覆盖</h4><p>这一步让改动永久保存。浏览器草稿只是临时缓存，换浏览器、清缓存都会丢。</p></div></div>
+        <div class="step"><div class="n">4</div><div><h4>要给别人看就发布</h4><p>本地版适合自己备课用；要发给同事或学生，把整个目录压成 zip 发过去，或部署到静态托管（见下）。</p></div></div>
+      </div>
+
+      <div class="panel">
+        <h3>目录结构</h3>
+        <p class="hint">保持这个结构，相对链接就不会失效。</p>
+        <pre class="code">FYW物理小站/
+├─ index.html          <span class="c"># 站点主页面</span>
+├─ resources.js        <span class="c"># 资源清单（唯一要改的数据）</span>
+├─ 课件/
+│   ├─ 平抛运动演示.html
+│   └─ …
+├─ 习题/
+│   ├─ 运动学练习.html
+│   └─ …
+└─ assets/             <span class="c"># 图片、音视频素材</span></pre>
+
+        <h3 style="margin-top:26px">让学生在外网访问</h3>
+        <div class="step"><div class="n">A</div><div><h4>GitHub Pages（已启用）</h4><p>整个目录就是这个仓库，改完在网页上直接上传覆盖即可，学生访问 <b>fu-yuwu.github.io</b>。</p></div></div>
+        <div class="step"><div class="n">B</div><div><h4>只用本地</h4><p>双击 index.html 即可。适合个人备课、教室电脑演示，不联网也能用。</p></div></div>
+        <div class="step"><div class="n">C</div><div><h4>国内静态托管 / 校内服务器</h4><p>把目录压成 zip 拖到 EdgeOne Pages 之类的国内静态托管，或放到学校网站目录，访问更稳、无需备案测试域名。</p></div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h3>维护建议</h3>
+      <p class="hint" style="margin-bottom:0">
+        1. 命名统一成「章节-知识点-用途」，如 <b>必修二-5.3-平抛运动-课件</b>，日后检索最快。<br>
+        2. 每次批量更新后导出一份 resources.js 存档，按日期命名，误删可回滚。<br>
+        3. 视频、大图不要直接塞进目录，超过几十兆会让发布变慢，建议放网盘后登记链接。
+      </p>
+    </div>
+    <div style="height:30px"></div>
+  </div>
+</section>
+</main>
+
+<footer>FYW物理小站 · 本地静态站点 · 数据存于 resources.js</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- 资源清单：同目录的 resources.js 提供 window.RESOURCES -->
+<script src="./resources.js"></script>
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = "fyw_phys_site_v1";
+  var TYPES = ["全部","课件","习题","试卷","实验","微课","其他"];
+
+  var DEFAULT_ITEMS = (window.RESOURCES && Array.isArray(window.RESOURCES)) ? window.RESOURCES : [];
+
+  var state = {
+    items: [],
+    q: "",
+    type: "全部",
+    chapter: "全部",
+    sort: "new",
+    editing: null
+  };
+
+  function $(s){ return document.querySelector(s); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function uid(){ return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+  var toastTimer;
+  function toast(msg){
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
+  }
+
+  // ---------- 存储 ----------
+  function load(){
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch(e){ raw = null; }
+    if(raw){
+      try {
+        var parsed = JSON.parse(raw);
+        if(Array.isArray(parsed)){ state.items = parsed; return; }
+      } catch(e){}
+    }
+    state.items = DEFAULT_ITEMS.map(function(x){ return Object.assign({}, x); });
+  }
+  function save(){
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state.items));
+      return true;
+    } catch(e){
+      return false;
+    }
+  }
+
+  // ---------- 首页渲染 ----------
+  function chapters(){
+    var set = {};
+    state.items.forEach(function(it){ if(it.chapter) set[it.chapter] = 1; });
+    return Object.keys(set);
+  }
+
+  function renderStats(){
+    var all = state.items.length;
+    var k = state.items.filter(function(i){ return i.type === "课件"; }).length;
+    var x = state.items.filter(function(i){ return i.type === "习题" || i.type === "试卷"; }).length;
+    $("#stats").innerHTML =
+      '<div class="stat"><b>' + all + '</b><span>资源总数</span></div>' +
+      '<div class="stat"><b>' + k + '</b><span>课件</span></div>' +
+      '<div class="stat"><b>' + x + '</b><span>习题与试卷</span></div>';
+  }
+
+  function renderFilters(){
+    var counts = {};
+    state.items.forEach(function(i){ counts[i.type] = (counts[i.type]||0)+1; });
+    var html = TYPES.map(function(t){
+      var n = t === "全部" ? state.items.length : (counts[t]||0);
+      return '<button class="chip' + (state.type===t?" on":"") + '" data-type="' + t + '">' + t +
+             '<span style="opacity:.55;margin-left:6px">' + n + '</span></button>';
+    }).join("");
+    html += '<div class="spacer"></div>';
+    var chs = chapters();
+    html += '<select class="sel" id="chapterSel"><option value="全部">全部章节</option>' +
+      chs.map(function(c){ return '<option value="' + esc(c) + '"' + (state.chapter===c?" selected":"") + '>' + esc(c) + '</option>'; }).join("") +
+      '</select>';
+    html += '<select class="sel" id="sortSel">' +
+      '<option value="new"' + (state.sort==="new"?" selected":"") + '>最新优先</option>' +
+      '<option value="old"' + (state.sort==="old"?" selected":"") + '>最早优先</option>' +
+      '<option value="title"' + (state.sort==="title"?" selected":"") + '>按标题</option>' +
+      '</select>';
+    $("#typeFilters").innerHTML = html;
+
+    Array.prototype.forEach.call($("#typeFilters").querySelectorAll(".chip"), function(b){
+      b.addEventListener("click", function(){ state.type = b.dataset.type; renderFilters(); renderGrid(); });
+    });
+    $("#chapterSel").addEventListener("change", function(e){ state.chapter = e.target.value; renderGrid(); });
+    $("#sortSel").addEventListener("change", function(e){ state.sort = e.target.value; renderGrid(); });
+  }
+
+  function visibleItems(){
+    var q = state.q.trim().toLowerCase();
+    var list = state.items.filter(function(it){
+      if(state.type !== "全部" && it.type !== state.type) return false;
+      if(state.chapter !== "全部" && it.chapter !== state.chapter) return false;
+      if(!q) return true;
+      var hay = [it.title, it.chapter, it.desc, (it.tags||[]).join(" ")].join(" ").toLowerCase();
+      return hay.indexOf(q) > -1;
+    });
+    list.sort(function(a,b){
+      if(a.pinned && !b.pinned) return -1;
+      if(!a.pinned && b.pinned) return 1;
+      if(state.sort === "title") return String(a.title).localeCompare(String(b.title), "zh");
+      var d = String(a.date||"") < String(b.date||"") ? -1 : 1;
+      return state.sort === "old" ? d : -d;
+    });
+    return list;
+  }
+
+  function renderGrid(){
+    var list = visibleItems();
+    if(!list.length){
+      $("#grid").innerHTML = '<div class="empty"><b>这里还没有资源</b>换个关键词，或者到「管理」页登记第一条。</div>';
+      return;
+    }
+    $("#grid").innerHTML = list.map(function(it){
+      var tags = (it.tags||[]).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("");
+      var cls = "b-" + (TYPES.indexOf(it.type) > -1 ? it.type : "其他");
+      var link = esc(it.url || "#");
+      var isWebPage = /\.html?($|[?#])/i.test(it.url || "");
+      var dlBtn = isWebPage ? "" : '<a class="btn ghost sm" href="' + link + '" download>下载</a>';
+      return '<article class="card">' +
+        '<div class="card-top"><span class="badge ' + cls + '">' + esc(it.type || "其他") + '</span>' +
+          (it.pinned ? '<span class="date" style="color:#c33a52">置顶</span>' : '') +
+          '<span class="date">' + esc(it.date || "") + '</span></div>' +
+        '<h3 class="card-title"><a href="' + esc(it.url || "#") + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></h3>' +
+        (it.chapter ? '<p class="chapter">' + esc(it.chapter) + '</p>' : '') +
+        '<p class="desc">' + esc(it.desc || "") + '</p>' +
+        (tags ? '<div class="tags">' + tags + '</div>' : '') +
+        '<div class="card-actions">' +
+          '<a class="btn primary sm" href="' + link + '" target="_blank" rel="noopener">打开</a>' + dlBtn +
+          '<div class="spacer"></div>' +
+          '<button class="btn ghost sm act-edit" data-id="' + esc(it.id) + '" style="display:' + (state.admin?"inline-flex":"none") + '">编辑</button>' +
+          '<button class="btn danger sm act-del" data-id="' + esc(it.id) + '" style="display:' + (state.admin?"inline-flex":"none") + '">删除</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    Array.prototype.forEach.call($("#grid").querySelectorAll(".act-edit"), function(b){
+      b.addEventListener("click", function(){ startEdit(b.dataset.id); });
+    });
+    Array.prototype.forEach.call($("#grid").querySelectorAll(".act-del"), function(b){
+      b.addEventListener("click", function(){ removeItem(b.dataset.id); });
+    });
+  }
+
+  function renderMini(){
+    $("#miniList").innerHTML = state.items.map(function(it){
+      return '<div class="mini-row"><span class="badge b-' + (TYPES.indexOf(it.type)>-1?it.type:"其他") + '" style="font-size:11px">' + esc(it.type) + '</span>' +
+             '<span class="t">' + esc(it.title) + '</span>' +
+             '<button class="btn ghost sm" data-mini-edit="' + esc(it.id) + '">改</button></div>';
+    }).join("") || '<div class="empty" style="padding:24px 0">清单为空</div>';
+    Array.prototype.forEach.call($("#miniList").querySelectorAll("[data-mini-edit]"), function(b){
+      b.addEventListener("click", function(){ startEdit(b.dataset.miniEdit); });
+    });
+  }
+
+  function refreshHome(){
+    renderStats(); renderFilters(); renderGrid();
+  }
+
+  // ---------- 增删改 ----------
+  function resetForm(){
+    state.editing = null;
+    $("#formTitle").textContent = "新增资源";
+    $("#formNote").textContent = "";
+    $("#btnCancel").style.display = "none";
+    $("#resForm").reset();
+    $("#f-date").value = today();
+    $("#f-pin").checked = false;
+  }
+
+  function startEdit(id){
+    var it = state.items.filter(function(x){ return x.id === id; })[0];
+    if(!it) return;
+    state.editing = id;
+    $("#formTitle").textContent = "编辑资源";
+    $("#formNote").textContent = "正在编辑：" + it.title;
+    $("#f-title").value = it.title || "";
+    $("#f-type").value = it.type || "课件";
+    $("#f-chapter").value = it.chapter || "";
+    $("#f-url").value = it.url || "";
+    $("#f-tags").value = (it.tags||[]).join(", ");
+    $("#f-date").value = it.date || today();
+    $("#f-desc").value = it.desc || "";
+    $("#f-pin").checked = !!it.pinned;
+    $("#btnCancel").style.display = "inline-flex";
+    switchView("admin");
+    $("#f-title").focus();
+  }
+
+  function removeItem(id){
+    var it = state.items.filter(function(x){ return x.id === id; })[0];
+    if(!it) return;
+    if(!confirm("删除「" + it.title + "」？只删登记条目，不会删磁盘上的文件。")) return;
+    state.items = state.items.filter(function(x){ return x.id !== id; });
+    save(); refreshHome(); renderMini();
+    if(state.editing === id) resetForm();
+    toast("已删除，记得导出 resources.js");
+  }
+
+  function collectForm(){
+    var title = $("#f-title").value.trim();
+    var url = $("#f-url").value.trim();
+    if(!title){ toast("请填写资源标题"); $("#f-title").focus(); return null; }
+    if(!url){ toast("请填写链接（相对路径或网址）"); $("#f-url").focus(); return null; }
+    var tags = $("#f-tags").value.split(/[,，]/).map(function(s){ return s.trim(); }).filter(Boolean);
+    return {
+      id: state.editing || uid(),
+      title: title,
+      type: $("#f-type").value,
+      chapter: $("#f-chapter").value.trim(),
+      url: url,
+      tags: tags,
+      date: $("#f-date").value || today(),
+      desc: $("#f-desc").value.trim(),
+      pinned: $("#f-pin").checked
+    };
+  }
+
+  $("#btnSave").addEventListener("click", function(e){
+    e.preventDefault();
+    var item = collectForm();
+    if(!item) return;
+    if(state.editing){
+      state.items = state.items.map(function(x){ return x.id === state.editing ? item : x; });
+    } else {
+      state.items.unshift(item);
+    }
+    var persisted = save();
+    refreshHome(); renderMini(); resetForm();
+    toast(persisted ? "已加入清单（草稿已存本机）" : "已加入清单，本机无法保存草稿，请立即导出");
+  });
+
+  $("#btnCancel").addEventListener("click", resetForm);
+
+  $("#q").addEventListener("input", function(e){ state.q = e.target.value; renderGrid(); });
+
+  // ---------- 导出 / 导入 ----------
+  function serialized(){
+    var lines = state.items.map(function(it){
+      var tags = (it.tags||[]).map(function(t){ return JSON.stringify(t); }).join(", ");
+      return "  {\n" +
+        "    id: " + JSON.stringify(it.id) + ",\n" +
+        "    title: " + JSON.stringify(it.title) + ",\n" +
+        "    type: " + JSON.stringify(it.type || "其他") + ",\n" +
+        "    chapter: " + JSON.stringify(it.chapter || "") + ",\n" +
+        "    url: " + JSON.stringify(it.url || "") + ",\n" +
+        "    tags: [" + tags + "],\n" +
+        "    date: " + JSON.stringify(it.date || "") + ",\n" +
+        "    desc: " + JSON.stringify(it.desc || "") + ",\n" +
+        "    pinned: " + (it.pinned ? "true" : "false") + "\n" +
+        "  }";
+    }).join(",\n");
+    return "// FYW物理小站 · 资源清单（由管理面板导出，可直接手工编辑）\n" +
+           "window.RESOURCES = [\n" + lines + "\n];\n";
+  }
+
+  $("#btnExport").addEventListener("click", function(){
+    var text = serialized();
+    try {
+      var blob = new Blob([text], {type:"text/javascript;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "resources.js";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+      toast("已下载 resources.js，覆盖根目录同名文件");
+    } catch(err){
+      toast("下载失败，请改用「复制代码」");
+    }
+  });
+
+  $("#btnCopy").addEventListener("click", function(){
+    var text = serialized();
+    var done = function(){ toast("代码已复制，粘贴覆盖 resources.js"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.left="-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ toast("复制失败，请用下载方式"); }
+      ta.remove();
+    }
+  });
+
+  $("#fileIn").addEventListener("change", function(e){
+    var f = e.target.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var raw = String(reader.result || "");
+      var arr = null;
+      try {
+        var m = raw.match(/window\.RESOURCES\s*=\s*(\[[\s\S]*\])\s*;?/);
+        arr = JSON.parse(m ? m[1].replace(/,\s*\]/g, "]") : raw);
+      } catch(err){
+        try { arr = JSON.parse(raw); } catch(e2){ arr = null; }
+      }
+      if(!Array.isArray(arr)){ toast("文件格式不认识，需要导出的 .js 或 .json"); return; }
+      state.items = arr.map(function(x, i){
+        return {
+          id: x.id || ("imp" + i + Date.now().toString(36)),
+          title: x.title || "未命名",
+          type: TYPES.indexOf(x.type) > -1 ? x.type : "其他",
+          chapter: x.chapter || "",
+          url: x.url || "",
+          tags: Array.isArray(x.tags) ? x.tags : [],
+          date: x.date || today(),
+          desc: x.desc || "",
+          pinned: !!x.pinned
+        };
+      });
+      save(); refreshHome(); renderMini(); resetForm();
+      toast("已导入 " + arr.length + " 条资源");
+    };
+    reader.readAsText(f, "utf-8");
+    e.target.value = "";
+  });
+
+  $("#btnBatch").addEventListener("click", function(){
+    var lines = $("#batchIn").value.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if(!lines.length){ toast("先粘贴几行路径"); return; }
+    var existing = {};
+    state.items.forEach(function(it){ existing[String(it.url).toLowerCase()] = 1; });
+    var added = 0, skipped = 0;
+    lines.forEach(function(p){
+      var norm = p.replace(/^\.[\\/]/, "").replace(/\\/g, "/");
+      if(existing[norm.toLowerCase()]){ skipped++; return; }
+      var fileName = norm.split("/").pop().replace(/\.(html?|pdf|pptx?|docx?|mp4)$/i, "");
+      var type = /^课件/.test(norm) ? "课件" : /^(习题|试卷)/.test(norm) ? "习题" : "其他";
+      state.items.unshift({
+        id: uid(),
+        title: fileName,
+        type: type,
+        chapter: "",
+        url: norm,
+        tags: [],
+        date: today(),
+        desc: "",
+        pinned: false
+      });
+      existing[norm.toLowerCase()] = 1;
+      added++;
+    });
+    save(); refreshHome(); renderMini();
+    $("#batchIn").value = "";
+    toast("新增 " + added + " 条" + (skipped ? "，跳过重复 " + skipped + " 条" : ""));
+  });
+
+  $("#btnReset").addEventListener("click", function(){
+    if(!confirm("恢复为内置清单？当前草稿会被覆盖。")) return;
+    state.items = DEFAULT_ITEMS.map(function(x){ return Object.assign({}, x); });
+    save(); refreshHome(); renderMini(); resetForm();
+    toast("已恢复内置清单");
+  });
+
+  // ---------- 视图切换 ----------
+  function switchView(name){
+    Array.prototype.forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.remove("on"); });
+    var v = $("#view-" + name);
+    if(v) v.classList.add("on");
+    Array.prototype.forEach.call(document.querySelectorAll(".nav a"), function(a){
+      a.classList.toggle("on", a.dataset.view === name);
+    });
+    state.admin = (name === "admin");
+    if(name === "home"){
+      renderGrid();
+      window.scrollTo({top:0, behavior:"smooth"});
+    } else {
+      renderMini();
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".nav a"), function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var v = a.dataset.view;
+      if(history.replaceState) history.replaceState(null, "", "#" + v);
+      switchView(v);
+    });
+  });
+
+  // ---------- 启动 ----------
+  load();
+  $("#f-date").value = today();
+  var chs = chapters();
+  $("#chapterList").innerHTML = chs.map(function(c){ return '<option value="' + esc(c) + '">'; }).join("");
+  refreshHome();
+  renderMini();
+
+  var hash = (location.hash || "#home").replace("#","");
+  if(["home","admin","help"].indexOf(hash) > -1) switchView(hash);
+})();
+</script>
+</body>
+</html>
