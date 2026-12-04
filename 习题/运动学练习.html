@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运动学基础练习（含解析）| FYW物理小站</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{--ink:#111a2e;--ink-2:#4b5670;--ink-3:#8a93a8;--line:rgba(17,26,46,.1);--brand:#4f6ef7;--brand2:#12b3bf;}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans SC',system-ui,-apple-system,'Microsoft YaHei',sans-serif;color:var(--ink);background:#f4f7fc;line-height:1.85;}
+.page{max-width:820px;margin:0 auto;padding:28px 24px 56px;}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+.head h1{margin:0;font-size:25px;letter-spacing:-.3px;}
+.head p{margin:6px 0 0;font-size:13.5px;color:var(--ink-3);}
+.tools{display:flex;gap:8px;}
+.tools button,.tools a{font-family:inherit;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid rgba(79,110,247,.28);background:#fff;color:var(--brand);text-decoration:none;}
+.tools button:hover,.tools a:hover{background:rgba(79,110,247,.08);}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 34px;box-shadow:0 18px 44px -30px rgba(20,34,70,.4);}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3);border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:8px;}
+h2.sec{font-size:14px;letter-spacing:.8px;color:var(--brand);margin:26px 0 8px;font-weight:500;}
+.q{padding:16px 0;border-bottom:1px solid rgba(17,26,46,.07);}
+.q:last-child{border-bottom:none;}
+.q .stem{font-size:14.5px;margin:0 0 10px;}
+.q .stem b{font-weight:700;}
+.opt{margin:2px 0 0 6px;font-size:13.5px;color:var(--ink-2);}
+.toggle{align-self:flex-start;font-family:inherit;font-size:12.5px;border:1px solid rgba(79,110,247,.3);background:rgba(79,110,247,.05);color:var(--brand);border-radius:8px;padding:5px 12px;cursor:pointer;}
+.toggle:hover{background:rgba(79,110,247,.12);}
+.ans{display:none;margin-top:12px;background:#f7f9ff;border-left:3px solid var(--brand2);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--ink-2);}
+.ans.on{display:block;}
+.ans b{color:var(--ink);}
+.ans .k{color:#0b8e98;font-weight:700;}
+.hintbar{margin-top:26px;font-size:12.5px;color:var(--ink-3);text-align:center;}
+@media print{
+  body{background:#fff;}
+  .page{padding:0;max-width:none;}
+  .tools,.toggle,.head a{display:none!important;}
+  .sheet{border:none;box-shadow:none;padding:0;}
+  .ans{display:block!important;background:#fff;border-left:2px solid #ccc;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div>
+      <h1>运动学基础练习（含解析）</h1>
+      <p>必修一 · 匀变速直线运动 · 建议用时 30 分钟</p>
+    </div>
+    <div class="tools">
+      <button id="showAll">显示全部答案</button>
+      <button id="print">打印 / 导出 PDF</button>
+      <a href="../index.html">← 返回小站</a>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="meta"><span>姓名 ______________</span><span>班级 ______________</span><span>得分 ______</span></div>
+
+    <h2 class="sec">一、基础巩固</h2>
+
+    <div class="q">
+      <p class="stem"><b>1.</b> 汽车以 20 m/s 的速度匀速行驶，刹车后做匀减速直线运动，加速度大小为 5 m/s²。求刹车后 3 s 内和 6 s 内的位移。</p>
+      <button class="toggle">查看答案</button>
+      <div class="ans">
+        <b>答案：</b>3 s 内位移 <span class="k">37.5 m</span>；6 s 内位移 <span class="k">40 m</span>。<br>
+        <b>解析：</b>先判断车何时停下：t₀ = v₀/a = 4 s。3 s &lt; 4 s，仍在使用公式 x = v₀t − ½at² = 20×3 − ½×5×9 = 37.5 m。6 s 时车早已停止，且不会倒退，位移只能算到 4 s：x = v₀²/(2a) = 400/10 = 40 m。这类题的关键是先算「刹车时间」。
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="stem"><b>2.</b> 从 20 m 高的平台边缘，以 5 m/s 的速度水平抛出一个小球（g 取 10 m/s²，不计空气阻力）。求：(1) 落地时间；(2) 水平射程；(3) 落地时速度的大小和方向。</p>
+      <button class="toggle">查看答案</button>
+      <div class="ans">
+        <b>答案：</b>(1) <span class="k">2 s</span>；(2) <span class="k">10 m</span>；(3) 约 <span class="k">20.6 m/s</span>，与水平方向夹角约 <span class="k">76°</span>。<br>
+        <b>解析：</b>竖直方向自由落体：h = ½gt² → t = √(2×20/10) = 2 s。水平方向匀速：x = v₀t = 5×2 = 10 m。落地时 v_y = gt = 20 m/s，v = √(5² + 20²) = √425 ≈ 20.6 m/s，tanθ = v_y/v₀ = 4，θ ≈ 76°，速度方向斜向下。
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="stem"><b>3.</b> 一物体做匀加速直线运动，第 2 s 内的位移是 6 m，第 4 s 内的位移是 10 m。求它的加速度和初速度。</p>
+      <button class="toggle">查看答案</button>
+      <div class="ans">
+        <b>答案：</b>a = <span class="k">2 m/s²</span>，v₀ = <span class="k">3 m/s</span>。<br>
+        <b>解析：</b>某段时间内的平均速度等于中间时刻的瞬时速度。第 2 s 内（1 s 末到 2 s 末）平均速度 6 m/s，即 t = 1.5 s 时 v = 6 m/s；同理 t = 3.5 s 时 v = 10 m/s。a = Δv/Δt = (10 − 6)/2 = 2 m/s²，再由 v = v₀ + at 得 v₀ = 6 − 2×1.5 = 3 m/s。
+      </div>
+    </div>
+
+    <h2 class="sec">二、图像与追及</h2>
+
+    <div class="q">
+      <p class="stem"><b>4.</b> 一辆汽车沿直线运动，其速度—时间图像为：0～4 s 由 0 均匀增大到 8 m/s；4～10 s 保持 8 m/s；10～14 s 均匀减小到 0。求 0～14 s 内的总位移和平均速度。</p>
+      <button class="toggle">查看答案</button>
+      <div class="ans">
+        <b>答案：</b>总位移 <span class="k">80 m</span>，平均速度约 <span class="k">5.7 m/s</span>。<br>
+        <b>解析：</b>v-t 图像与时间轴围成的面积等于位移。加速段面积 ½×4×8 = 16 m，匀速段 6×8 = 48 m，减速段 ½×4×8 = 16 m，合计 80 m。平均速度 = 80/14 ≈ 5.7 m/s（注意不能用 (0+8)/2 简单代替，因为匀速段占了大半时间）。
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="stem"><b>5.</b> 自行车以 4 m/s 匀速前进。当自行车经过某点时，后方 12 m 处的汽车正以 2 m/s² 的加速度从静止开始同向追赶。求汽车追上自行车所需的时间，以及追上时汽车的速度。</p>
+      <button class="toggle">查看答案</button>
+      <div class="ans">
+        <b>答案：</b>t = <span class="k">6 s</span>，追上时 v = <span class="k">12 m/s</span>。<br>
+        <b>解析：</b>设 t 秒追上，位移关系满足 ½at² = v_自t + 12，即 t² = 4t + 12 → t² − 4t − 12 = 0 → t = 6 s（舍去负根）。此时汽车速度 v = at = 2×6 = 12 m/s。判断能否追上，本质是看两者位移差能否补上初始间距。
+      </div>
+    </div>
+
+    <h2 class="sec">三、实验探究</h2>
+
+    <div class="q">
+      <p class="stem"><b>6.</b> 用打点计时器（频率 50 Hz）研究匀变速直线运动，纸带上相邻计数点间的距离依次为 2.0 cm、3.0 cm、4.0 cm、5.0 cm。求：(1) 物体的加速度；(2) 打下第 2 个计数点时的瞬时速度。</p>
+      <button class="toggle">查看答案</button>
+      <div class="ans">
+        <b>答案：</b>(1) <span class="k">1.0 m/s²</span>；(2) <span class="k">0.35 m/s</span>。<br>
+        <b>解析：</b>相邻计数点时间间隔 T = 0.1 s（50 Hz 每 0.02 s 打一点，每 5 个间隔取一个计数点）。由 Δx = aT² 得 a = (3.0 − 2.0)×10⁻²/0.01 = 1.0 m/s²。第 2 个计数点的速度等于它前后两点间的平均速度：v₂ = (2.0 + 3.0)×10⁻²/(2×0.1) = 0.35 m/s。
+      </div>
+    </div>
+
+    <div class="hintbar">FYW物理小站 · 本卷为示例，可从管理页替换或新增自己的习题</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll(".toggle");
+  function bind(b){
+    b.addEventListener("click", function(){
+      var ans = b.parentElement.querySelector(".ans");
+      ans.classList.toggle("on");
+      b.textContent = ans.classList.contains("on") ? "收起答案" : "查看答案";
+    });
+  }
+  Array.prototype.forEach.call(btns, bind);
+
+  var all = false;
+  document.getElementById("showAll").addEventListener("click", function(){
+    all = !all;
+    Array.prototype.forEach.call(btns, function(b){
+      var ans = b.parentElement.querySelector(".ans");
+      ans.classList.toggle("on", all);
+      b.textContent = all ? "收起答案" : "查看答案";
+    });
+    this.textContent = all ? "隐藏全部答案" : "显示全部答案";
+  });
+
+  document.getElementById("print").addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
